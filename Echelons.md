@@ -38,4 +38,4 @@ The `[[echelons]]` tag defines the top-level element in the list. An echelon has
 * **damageFactor** -
 * **maxDamage** -
 
-`NOTE: all properties do not need to appear in the definition, only the ones that to be modified. eg **maxHp** is not listed and therefor a maximum HP value is not set.`
+> NOTE: all properties do not need to appear in the definition, only the ones that to be modified. eg **maxHp** is not listed and therefor a maximum HP value is not set.`
