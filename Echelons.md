@@ -1,6 +1,6 @@
 # Echelons
 
-Echelons are defined in the eechelons-echelons.toml server config file located in the [world save]/serverconfigs folder.
+Echelons are defined in the eechelons-echelons.toml server config file located in the **[world save]/serverconfigs** folder.
 
 _Figure 1. Excerpt of default Echelon definition for the Overworld dimension_
 ```
@@ -45,8 +45,8 @@ The `[[echelons]]` tag defines the top-level element in the list. An echelon has
 * **maxKnockbackResist** `real number` -
 * **speedFactor** `real number` -
 * **maxSpeed** `real number` -
-* **xpFactor** 'real number` -
-* **maxXp** 'real number` -
+* **xpFactor** `real number` -
+* **maxXp** `real number` -
 * **mobBlacklist** `text list` - a list of fully qualified mob names that will not be modified by this echelon, eg. "minecraft:creeper".
 
 ### Difference between `Factor` and `Increment` properties
