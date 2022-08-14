@@ -1,6 +1,6 @@
 # Echelons
 
-Echelons are define in the eechlons-echelons.toml server config file located in the [world save]/serverConfigs folder.
+Echelons are defined in the eechelons-echelons.toml server config file located in the [world save]/serverconfigs folder.
 
 _Figure 1. Excerpt of default Echelon definition for the Overworld dimension_
 ```
@@ -62,8 +62,38 @@ The `[[echelons.stratum]]` tag defines an entry in the stratum of the parent ech
 ## `[[echelons.stratum.histogram]]`
 The `[[echelons.stratum.histogram]]` tag defines an entry in the histogram of the parent stratum. Each stratum has its own histogram. A histogram is a level:weight pairing, which defines the probability of level being selected.
 * **level** `integer` - the level to be assigned to a mob.
-* **weight** `real number` - a value which determines the probability. Higher numbers relative to other defined weights have a higher probability of being selected. eg. histogram has 2 levels: level0 has weight of 10, level2 has a weight of 20. Therefor level2 is 2x a likely to be selected. eg. histogram has 2 levels: level0 has weight of 50, level2 has a weight of 50. Therefor each level has the same probability of being selected even though their weights are larger than the first example.
+* **weight** `real number` - a value which determines the probability. Higher numbers relative to other defined weights have a higher probability of being selected. eg. histogram has 2 levels: level0 has weight of 10, level2 has a weight of 20. Therefor level2 has 2x chance of being selected. eg. histogram has 2 levels: level0 has weight of 50, level2 has a weight of 50. Therefor each level has the same chance of being selected even though their weights are larger than the first example.
 
 > The echelons config can be setup with as many stratum and levels as desired.
 
-> Each stratum **DOES NOT** require the same number of levels in the histogram
+> Each stratum **DOES NOT** require the same number of levels in the histogram.
+
+_Example 1. Different level sets per stratum_
+
+In this example, mobs at y=60 and above have 2x the chance of being level0 as level1. At y=30 through 59, mobs have equal chance of being level1 or level2. Note that level0 has been removed at this stratum and therefor cannot be assigned.
+```
+[[echelons]]
+	dimensions = ["minecraft:overworld"]
+	hpFactor = 0.2
+	[[echelons.stratum]]
+		min = 60
+		max = 319
+		[[echelons.stratum.histogram]]
+			level = 0
+			weight = 200.0
+		[[echelons.stratum.histogram]]
+			level = 1
+			weight = 100.0
+	[[echelons.stratum]]
+		min = 30
+		max = 59
+		[[echelons.stratum.histogram]]
+			level = 1
+			weight = 100.0
+		[[echelons.stratum.histogram]]
+			level = 2
+			weight = 100.0
+```
+
+### Multiple echelons
+TODO
