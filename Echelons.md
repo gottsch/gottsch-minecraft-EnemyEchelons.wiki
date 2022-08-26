@@ -2,6 +2,8 @@
 
 Echelons are defined in the eechelons-echelons.toml server config file located in the **[world save]/serverconfigs** folder.
 
+> [Full default eechelons-echelons.toml file](https://github.com/gottsch/gottsch-minecraft-EnemyEchelons/blob/1.18.2-main/src/main/resources/eechelons-echelons-v1.toml)
+
 _Figure 1. Excerpt of default Echelon definition for the Overworld dimension_
 ```
 # list of echelons
@@ -47,7 +49,11 @@ The `[[echelons]]` tag defines the top-level element in the list. An echelon has
 * **maxSpeed** `real number` -
 * **xpFactor** `real number` -
 * **maxXp** `real number` -
-* **mobBlacklist** `text list` - a list of fully qualified mob names that will not be modified by this echelon, eg. "minecraft:creeper".
+* **mobBlacklist** `text list` - a list of fully qualified mob names that will **not** be modified by this echelon, eg. "minecraft:creeper".
+* **mobWhitelist** `text list` - a list of fully qualified mob names that will be modified by this echelon, eg. "minecraft:creeper".
+> NOTE: the inclusion of a whitelist or blacklist is mutually exclusive, ie. there can only be one or the other per echelon.
+>
+> NOTE: if a whitelist or blacklist is not defined, the echelon will apply to all mobs.
 
 ### Difference between `Factor` and `Increment` properties
 Some attributes like **hp/health** have a range from 0.0 to infinity (there is an actual cap). These type of attributes have `factor` properties which are *multiples* of the base value. Other attributes like **knockback** have a range from 0.0 to 1.0, or another defined upper limit like 5.0. These attributes have `increment` properties which are *additions* to the base value.
