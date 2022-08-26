@@ -4,7 +4,7 @@ Echelons are defined in the eechelons-echelons.toml server config file located i
 
 > [Full default eechelons-echelons.toml file](https://github.com/gottsch/gottsch-minecraft-EnemyEchelons/blob/1.18.2-main/src/main/resources/eechelons-echelons-v1.toml)
 
-_Figure 1. Excerpt of default Echelon definition for the Overworld dimension_
+_Example 1. Excerpt of default Echelon definition for the Overworld dimension_
 ```
 # list of echelons
 [[echelons]]
@@ -54,6 +54,8 @@ The `[[echelons]]` tag defines the top-level element in the list. An echelon has
 > NOTE: the inclusion of a whitelist or blacklist is mutually exclusive, ie. there can only be one or the other per echelon.
 >
 > NOTE: if a whitelist or blacklist is not defined, the echelon will apply to all mobs.
+>
+> NOTE: a whitelist in other echelons for the same dimension will be checked before blacklists.
 
 ### Difference between `Factor` and `Increment` properties
 Some attributes like **hp/health** have a range from 0.0 to infinity (there is an actual cap). These type of attributes have `factor` properties which are *multiples* of the base value. Other attributes like **knockback** have a range from 0.0 to 1.0, or another defined upper limit like 5.0. These attributes have `increment` properties which are *additions* to the base value.
@@ -74,7 +76,7 @@ The `[[echelons.stratum.histogram]]` tag defines an entry in the histogram of th
 
 > Each stratum **DOES NOT** require the same number of levels in the histogram.
 
-_Example 1. Different level sets per stratum_
+_Example 2. Different level sets per stratum_
 
 In this example, mobs at y=60 and above have 2x the chance of being level0 as level1. At y=30 through 59, mobs have equal chance of being level1 or level2. Note that level0 has been removed at this stratum and therefor cannot be assigned.
 ```
@@ -104,9 +106,11 @@ In this example, mobs at y=60 and above have 2x the chance of being level0 as le
 ### Multiple echelons
 The eechelons-echelons.toml file can contain multiple echelon definions.
 
-_Figure 3. Excerpt of default Echelon definition for the Overworld dimension_
+_Example 3. Adding a second Echelon definition_
 ```
 [[echelons]]
 	dimensions=["minecraft:overworld"]
 	mobWhitelist=["minecraft:creeper"]
+...
 ```
+This example adds a second echelon that is for the overworld dimension as well. The echelon in Example 1 contained a blacklist that excluded Creepers. This echelon contains a whitelist that is for Creepers only. A mob whitelist will be checked before the blacklist. Technically, having the Creeper in the first echelon's blacklist is not necessary as it appears in this whitelist and this echelon will be applied to the Creeper.
