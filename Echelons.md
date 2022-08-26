@@ -102,4 +102,11 @@ In this example, mobs at y=60 and above have 2x the chance of being level0 as le
 ```
 
 ### Multiple echelons
-TODO
+The eechelons-echelons.toml file can contain multiple echelon definions.
+
+_Figure 3. Excerpt of default Echelon definition for the Overworld dimension_
+```
+[[echelons]]
+	dimensions=["minecraft:overworld"]
+	mobWhitelist=["minecraft:creeper"]
+```
