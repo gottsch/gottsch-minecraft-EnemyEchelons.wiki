@@ -60,7 +60,7 @@ The `[[echelons]]` tag defines the top-level element in the list. An echelon has
 ### Difference between `Factor` and `Increment` properties
 Some attributes like **hp/health** have a range from 0.0 to infinity (there is an actual cap). These type of attributes have `factor` properties which are *multiples* of the base value. Other attributes like **knockback** have a range from 0.0 to 1.0, or another defined upper limit like 5.0. These attributes have `increment` properties which are *additions* to the base value.
 
-> NOTE: all properties do not need to appear in the definition, only the ones that to be modified. eg **maxHp** is not listed and therefor a maximum HP value is not set.`
+> NOTE: all properties do not need to appear in the definition, only the ones that are to be modified. eg **maxHp** is not listed and therefor a maximum HP value is not set.`
 
 ## `[[echelons.stratum]]`
 The `[[echelons.stratum]]` tag defines an entry in the stratum of the parent echelon. A stratum is a range of y-values in the world. Mobs that spawn in this range will have one of the levels from the histogram (explained below) applied to it. A stratum has the following properties:
@@ -104,7 +104,7 @@ In this example, mobs at y=60 and above have 2x the chance of being level0 as le
 ```
 
 ### Multiple echelons
-The eechelons-echelons.toml file can contain multiple echelon definions.
+The eechelons-echelons.toml file can contain multiple echelon definitions.
 
 _Example 3. Adding a second Echelon definition_
 ```
@@ -114,3 +114,6 @@ _Example 3. Adding a second Echelon definition_
 ...
 ```
 This example adds a second echelon that is for the overworld dimension as well. The echelon in Example 1 contained a blacklist that excluded Creepers. This echelon contains a whitelist that is for Creepers only. A mob whitelist will be checked before the blacklist. Technically, having the Creeper in the first echelon's blacklist is not necessary as it appears in this whitelist and this echelon will be applied to the Creeper.
+
+### Default echelon
+A default echelon can be defined by using `"."`,  `".:."`, `"*"`, or `"*:*"` for the dimension. This echelon will be used if a dimension isn't specified in another echelon.
