@@ -1,1 +1,1 @@
-Enemy Echelons is a mod that assigns levels and attribute modifications to mobs based on the world height range that they spawn at. This is a Vanilla+ mob progression mod in the same vein as Champions and Sliding Health.
+Enemy Echelons is a mod that assigns difficulty / attribute modifications to mobs based on the world height range that they spawn at. This is a Vanilla+ mob progression mod in the same vein as Harder Farther and Sliding Health.
