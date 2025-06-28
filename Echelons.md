@@ -1,5 +1,7 @@
 # Echelons
 
+## This documentation is for Enemy Echelons v1.4.0 and prior. For v2+ and Enemy Echelons API, refer to [TBD page]
+
 Echelons are defined in the eechelons-echelons.toml server config file located in the **[world save]/serverconfigs** folder.
 
 > [Full default eechelons-echelons.toml file](https://github.com/gottsch/gottsch-minecraft-EnemyEchelons/blob/1.18.2-main/src/main/resources/eechelons-echelons-v1.toml)
